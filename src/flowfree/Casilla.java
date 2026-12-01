@@ -7,7 +7,7 @@ public class Casilla {
     private Punto punto;
     private Camino camino;
 
-    public Casilla(int fila, int columna, Camino camino) {
+    public Casilla(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
         this.punto = null;
