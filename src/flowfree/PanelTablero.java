@@ -39,7 +39,7 @@ public class PanelTablero extends JPanel {
     }
 
     private int getTam() {
-        return (Math.min(getWidth(), getHeight()-40)-1) / tablero.getSize();
+        return (Math.min(getWidth(), getHeight()-60)-1) / tablero.getSize();
     }
 
     @Override
@@ -69,9 +69,16 @@ public class PanelTablero extends JPanel {
             elementos[i].dibujar(g2, tam);
         }
 
-        //Contadores (temporal)
+        //Contadores temporales
         g2.setColor(new Color(240, 240, 240));
         g2.setFont(new Font("Arial", Font.BOLD, 16));
-        g2.drawString("Movimientos: " + tablero.getMovimientos() + "   Fallos: " + tablero.getFallos(), 10, n*tam + 28);
+        g2.drawString("Movimientos: " + tablero.getMovimientos() + "   Fallos: " + tablero.getFallos()
+                + "   Parejas: " + tablero.getConectados() + "/" + tablero.getContCaminos()
+                + "   Llenado: " + tablero.getPorcentaje() + "%", 10, n*tam + 24);
+        if (tablero.isCompleto()) {
+            g2.drawString("Nivel completado!", 10, n*tam + 48);
+        } else if (tablero.getConectados() == tablero.getContCaminos()) {
+            g2.drawString("Todas las parejas conectadas, pero faltan casillas por llenar", 10, n*tam + 48);
+        }
     }
 }

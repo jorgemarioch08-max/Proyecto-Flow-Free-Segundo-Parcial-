@@ -14,7 +14,8 @@ public class Main {
         tablero.addPareja(Color.ORANGE, 1, 4, 4, 3);
 
         JFrame ventana = new JFrame("Prueba Tablero");
-        ventana.setSize(500, 570);
+        ventana.setSize(560, 610);
+        ventana.setResizable(false );
         ventana.setLocationRelativeTo(null);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.add(new PanelTablero(tablero));

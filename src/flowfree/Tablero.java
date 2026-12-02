@@ -11,7 +11,7 @@ public class Tablero {
     private Camino[] caminos;
     private int contCaminos;
 
-    //Trazo
+    //Camino
     private Camino actual;
     private boolean huboCambio;
     private int movimientos;
@@ -62,6 +62,9 @@ public class Tablero {
     //Mouse
     public void presionar(int fila, int columna) {
         if (!dentro(fila, columna)) {
+            return;
+        }
+        if (isCompleto()){
             return;
         }
         Casilla casilla = casillas[fila][columna];
@@ -123,7 +126,7 @@ public class Tablero {
             Punto origen = actual.getInicio().getPunto();
             if (casilla.getPunto().esPareja(origen)) {
                 actual.agregar(casilla);
-                actual.setConectado(true);
+                actual.setConectado(checkConnection(actual, 0));
                 huboCambio = true;
                 soltar();
             }
@@ -152,6 +155,45 @@ public class Tablero {
             actual.borrar();
         }
         actual = null;
+    }
+
+    //Recursiva: verificarConexion
+    private boolean checkConnection(Camino camino, int i) {
+        Casilla casilla = camino.getCasilla(i);
+        if (i == camino.getLongitud()-1) {
+            Punto origen = camino.getInicio().getPunto();
+            return casilla.tienePunto() && casilla.getPunto().esPareja(origen);
+        }
+        if (!casilla.esVecina(camino.getCasilla(i+1))) {
+            return false;
+        }
+        return checkConnection(camino, i+1);
+    }
+
+    public int getConectados() {
+        int c = 0;
+        for (int i = 0; i < contCaminos; i++) {
+            if (caminos[i].isConectado()) {
+                c++;
+            }
+        }
+        return c;
+    }
+
+    public int getPorcentaje() {
+        int filled = 0;
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (!casillas[i][j].isVacia() && casillas[i][j].getCamino().isConectado()) {
+                    filled++;
+                }
+            }
+        }
+        return filled*100 / (size*size);
+    }
+
+    public boolean isCompleto() {
+        return getConectados() == contCaminos && getPorcentaje() == 100;
     }
 
     private boolean dentro(int fila, int columna) {
@@ -187,5 +229,8 @@ public class Tablero {
     }
     public int getFallos() {
         return fallos;
+    }
+    public int getContCaminos() {
+        return contCaminos;
     }
 }
