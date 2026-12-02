@@ -1,4 +1,6 @@
-package flowfree;
+package gui;
+
+import logica.Tablero;
 
 import javax.swing.*;
 import java.awt.*;

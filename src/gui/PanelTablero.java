@@ -1,4 +1,7 @@
-package flowfree;
+package gui;
+
+import logica.ElementoJuego;
+import logica.Tablero;
 
 import javax.swing.*;
 import java.awt.*;

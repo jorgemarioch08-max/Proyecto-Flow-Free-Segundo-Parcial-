@@ -1,4 +1,4 @@
-package flowfree;
+package logica;
 
 import java.awt.*;
 import java.util.Stack;

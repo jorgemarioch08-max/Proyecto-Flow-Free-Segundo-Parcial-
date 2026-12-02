@@ -1,4 +1,4 @@
-package flowfree;
+package logica;
 
 public class Casilla {
 
