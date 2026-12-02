@@ -41,9 +41,9 @@ public class Tablero {
         }
     }
 
-    public void addPareja(Color color, int fila1, int columna1, int fila2, int columna2){
-        Punto p1 = new Punto(color,  fila1, columna1);
-        Punto p2 = new Punto(color,  fila2, columna2);
+    public void addPareja(ColorPareja color, int fila1, int columna1, int fila2, int columna2){
+        Punto p1 = new Punto(color.getColor(),  fila1, columna1);
+        Punto p2 = new Punto(color.getColor(),  fila2, columna2);
 
         casillas[fila1][columna1].setPunto(p1);
         casillas[fila2][columna2].setPunto(p2);
@@ -52,7 +52,7 @@ public class Tablero {
         puntos[contPuntos+1] = p2;
         contPuntos += 2;
 
-        caminos[contCaminos] = new Camino(color, size*size);
+        caminos[contCaminos] = new Camino(color.getColor(), size*size);
         contCaminos++;
     }
 

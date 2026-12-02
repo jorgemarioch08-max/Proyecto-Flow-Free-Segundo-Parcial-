@@ -1,5 +1,7 @@
 package gui;
 
+import logica.Nivel;
+import logica.niveles.Nivel1;
 import logica.Tablero;
 
 import javax.swing.*;
@@ -8,16 +10,12 @@ import java.awt.*;
 public class Main {
 
     public static void main(String[] args) {
-        Tablero tablero = new Tablero(5);
-        tablero.addPareja(Color.RED, 0, 0, 4, 1);
-        tablero.addPareja(Color.GREEN, 0, 2, 3, 1);
-        tablero.addPareja(Color.YELLOW, 0, 4, 3, 3);
-        tablero.addPareja(Color.BLUE, 1, 2, 4, 2);
-        tablero.addPareja(Color.ORANGE, 1, 4, 4, 3);
+        Nivel nivel = new Nivel1();
+        Tablero tablero = nivel.crearTablero();
 
-        JFrame ventana = new JFrame("Prueba Tablero");
+        JFrame ventana = new JFrame("Nivel " + nivel.getNum());
         ventana.setSize(560, 640);
-        ventana.setResizable(false );
+        ventana.setResizable(false);
         ventana.setLocationRelativeTo(null);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
