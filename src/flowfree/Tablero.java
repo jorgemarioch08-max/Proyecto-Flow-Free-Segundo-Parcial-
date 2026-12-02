@@ -1,6 +1,7 @@
 package flowfree;
 
 import java.awt.*;
+import java.util.Stack;
 
 public class Tablero {
 
@@ -17,6 +18,10 @@ public class Tablero {
     private int movimientos;
     private int fallos;
 
+    //Deshacer
+    private Stack<TableroState> hist;
+    private TableroState backState;
+
     public Tablero(int size) {
         this.size = size;
         casillas = new Casilla[size][size];
@@ -27,6 +32,7 @@ public class Tablero {
         this.actual = null;
         this.movimientos = 0;
         this.fallos = 0;
+        this.hist = new Stack<>();
 
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -69,6 +75,7 @@ public class Tablero {
         }
         Casilla casilla = casillas[fila][columna];
         huboCambio = false;
+        backState = new TableroState(caminos, contCaminos);
 
         if (casilla.tienePunto()) {
             Camino camino = getCamino(casilla.getPunto().getColor());
@@ -149,12 +156,31 @@ public class Tablero {
         }
         if (huboCambio) {
             movimientos++;
+            hist.push(backState);
         }
         actual.getInicio().getPunto().setSeleccionado(false);
         if (actual.getLongitud() == 1) {
             actual.borrar();
         }
         actual = null;
+    }
+
+    public void deshacer() {
+        if (actual != null || hist.isEmpty() || isCompleto()) {
+            return;
+        }
+        TableroState aux = hist.pop();
+
+        for (int i = 0; i < contCaminos; i++) {
+            caminos[i].borrar();
+        }
+        for (int i = 0; i < contCaminos; i++) {
+            for (int j = 0; j < aux.getLongitud(i); j++) {
+                caminos[i].agregar(aux.getCasilla(i, j));
+            }
+            caminos[i].setConectado(aux.isConectado(i));
+        }
+        movimientos++;
     }
 
     //Recursiva: verificarConexion
