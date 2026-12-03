@@ -1,7 +1,9 @@
 package gui;
 
-import logica.ElementoJuego;
-import logica.Tablero;
+import logica.JuegoState;
+import logica.Evento;
+import logica.FlowFree;
+import logica.TipoEvento;
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,31 +12,28 @@ import java.awt.event.MouseEvent;
 
 public class PanelTablero extends JPanel {
 
-    private Tablero tablero;
+    private FlowFree juego;
 
-    public PanelTablero(Tablero tablero) {
-        this.tablero = tablero;
+    public PanelTablero(FlowFree juego) {
+        this.juego = juego;
         setBackground(new Color(24, 26, 34));
 
         MouseAdapter mouse = new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
                 int tam = getTam();
-                tablero.presionar(Math.floorDiv(e.getY(), tam), Math.floorDiv(e.getX(), tam));
-                repaint();
+                juego.encolar(new Evento(TipoEvento.PRESIONAR, Math.floorDiv(e.getY(), tam), Math.floorDiv(e.getX(), tam)));
             }
 
             @Override
             public void mouseDragged(MouseEvent e) {
                 int tam = getTam();
-                tablero.arrastrar(Math.floorDiv(e.getY(), tam), Math.floorDiv(e.getX(), tam));
-                repaint();
+                juego.encolar(new Evento(TipoEvento.ARRASTRAR, Math.floorDiv(e.getY(), tam), Math.floorDiv(e.getX(), tam)));
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                tablero.soltar();
-                repaint();
+                juego.encolar(new Evento(TipoEvento.SOLTAR));
             }
         };
         addMouseListener(mouse);
@@ -42,7 +41,7 @@ public class PanelTablero extends JPanel {
     }
 
     private int getTam() {
-        return (Math.min(getWidth(), getHeight()-60)-1) / tablero.getSize();
+        return (Math.min(getWidth(), getHeight()-60)-1) / juego.getSize();
     }
 
     @Override
@@ -51,7 +50,7 @@ public class PanelTablero extends JPanel {
         Graphics2D g2 =  (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        int n = tablero.getSize();
+        int n = juego.getSize();
         int tam = getTam();
 
         //Fondo
@@ -67,20 +66,28 @@ public class PanelTablero extends JPanel {
         }
 
         //Caminos y puntos
-        ElementoJuego[] elementos = tablero.getElementos();
-        for (int i = 0; i < elementos.length; i++) {
-            elementos[i].dibujar(g2, tam);
-        }
+        juego.dibujar(g2, tam);
 
         //Contadores temporales
+        int t = juego.getTiempoRestante();
+        String tiempo = t/60 + ":" + (t%60 < 10 ? "0" : "") + t%60;
+        int max = juego.getNivel().getMaxFallos();
+        String fallos = juego.getFallos() + (max > 0 ? "/" + max : "");
+
         g2.setColor(new Color(240, 240, 240));
-        g2.setFont(new Font("Arial", Font.BOLD, 16));
-        g2.drawString("Movimientos: " + tablero.getMovimientos() + "   Fallos: " + tablero.getFallos()
-                + "   Parejas: " + tablero.getConectados() + "/" + tablero.getContCaminos()
-                + "   Llenado: " + tablero.getPorcentaje() + "%", 10, n*tam + 24);
-        if (tablero.isCompleto()) {
-            g2.drawString("Nivel completado!", 10, n*tam + 48);
-        } else if (tablero.getConectados() == tablero.getContCaminos()) {
+        g2.setFont(new Font("Arial", Font.BOLD, 15));
+        g2.drawString("Vidas: " + juego.getVidas() + "   Tiempo: " + tiempo + "   Mov: " + juego.getMovimientos()
+                + "   Fallos: " + fallos + "   Parejas: " + juego.getConectados() + "/" + juego.getContCaminos()
+                + "   " + juego.getPorcentaje() + "%", 10, n*tam + 24);
+
+        JuegoState estado = juego.getEstado();
+        if (estado == JuegoState.GANADO) {
+            g2.drawString("Nivel completado! Puntaje: " + juego.getPuntaje(), 10, n*tam + 48);
+        } else if (estado == JuegoState.PERDIDO) {
+            g2.drawString("Sin vidas. Nivel perdido.", 10, n*tam + 48);
+        } else if (estado == JuegoState.PAUSADO) {
+            g2.drawString("PAUSA", 10, n*tam + 48);
+        } else if (juego.getConectados() == juego.getContCaminos()) {
             g2.drawString("Todas las parejas conectadas, pero faltan casillas por llenar", 10, n*tam + 48);
         }
     }
