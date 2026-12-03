@@ -6,7 +6,7 @@ import logica.Tablero;
 
 public class Nivel1 extends Nivel {
     public Nivel1() {
-        super(1, 5, 100, 0);
+        super(1, 5, 165, 0);
     }
 
     @Override

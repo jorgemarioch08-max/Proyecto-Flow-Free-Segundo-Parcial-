@@ -1,4 +1,8 @@
-package logica;
+package logica.niveles;
+
+import logica.ColorPareja;
+import logica.Nivel;
+import logica.Tablero;
 
 public class Nivel4 extends Nivel {
 
