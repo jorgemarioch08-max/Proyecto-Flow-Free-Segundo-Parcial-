@@ -1,6 +1,6 @@
 package logica.niveles;
 
-import logica.ColorPareja;
+import logica.enums.ColorPareja;
 import logica.Nivel;
 import logica.Tablero;
 

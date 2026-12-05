@@ -1,5 +1,7 @@
 package logica;
 
+import logica.enums.JuegoState;
+
 import java.awt.*;
 import java.util.concurrent.ArrayBlockingQueue;
 

@@ -1,5 +1,7 @@
 package logica;
 
+import logica.enums.TipoEvento;
+
 public class Evento {
     private TipoEvento tipo;
     private int fila;

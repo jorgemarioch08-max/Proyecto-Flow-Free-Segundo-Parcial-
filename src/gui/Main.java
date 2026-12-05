@@ -1,10 +1,10 @@
 package gui;
 
-import logica.JuegoState;
+import logica.enums.JuegoState;
 import logica.Evento;
 import logica.FlowFree;
 import logica.Nivel;
-import logica.TipoEvento;
+import logica.enums.TipoEvento;
 import logica.niveles.Nivel1;
 
 import javax.swing.*;

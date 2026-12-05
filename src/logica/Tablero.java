@@ -1,5 +1,6 @@
 package logica;
 
+import logica.enums.ColorPareja;
 import java.awt.*;
 import java.util.Stack;
 
