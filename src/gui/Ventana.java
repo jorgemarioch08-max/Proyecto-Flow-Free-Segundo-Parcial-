@@ -1,8 +1,8 @@
 package gui;
 
-import datos.FileManager;
-import datos.Preferencias;
-import datos.Usuario;
+import datosAdmin.FileManager;
+import datosAdmin.Preferencias;
+import datosAdmin.Usuario;
 
 import javax.swing.*;
 import java.util.Stack;

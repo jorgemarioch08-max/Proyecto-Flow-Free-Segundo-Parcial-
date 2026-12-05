@@ -83,6 +83,16 @@ public abstract class Pantalla extends JPanel {
         return campo;
     }
 
+    protected JCheckBox crearCheck(String texto) {
+        JCheckBox check = new JCheckBox(texto);
+        check.setFont(new Font("Arial", Font.PLAIN, 14));
+        check.setForeground(GRIS);
+        check.setOpaque(false);
+        check.setFocusPainted(false);
+        check.setAlignmentX(Component.CENTER_ALIGNMENT);
+        return check;
+    }
+
     protected JPasswordField crearCampoPassword(int txtSize, int sizeX, int sizeY) {
         JPasswordField campo = new JPasswordField();
         estiloCampo(campo, txtSize, sizeX, sizeY);

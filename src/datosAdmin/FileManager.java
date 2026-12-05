@@ -1,4 +1,4 @@
-package datos;
+package datosAdmin;
 
 import excepciones.*;
 import logica.Seguridad;
@@ -6,7 +6,7 @@ import java.io.*;
 
 public class FileManager {
 
-    private static final String ROOT = "datos/usuarios";
+    private static final String ROOT = "datosAdmin/usuarios";
 
     public FileManager() {
         new File(ROOT).mkdirs();

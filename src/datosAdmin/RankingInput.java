@@ -1,4 +1,4 @@
-package datos;
+package datosAdmin;
 
 public class RankingInput {
     private String name;

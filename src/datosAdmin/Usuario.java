@@ -1,4 +1,4 @@
-package datos;
+package datosAdmin;
 
 import java.io.Serializable;
 
